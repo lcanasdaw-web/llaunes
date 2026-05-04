@@ -54,29 +54,87 @@ const products = [
         margin: 0 auto;
       }
 
-      .hero {
-        position: relative;
+      .button {
+        border: none;
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 0.95rem 1.8rem;
+        font-weight: 700;
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, #ffb300 0%, #ff6f00 100%);
+        color: white;
+      }
+
+      .button-secondary {
+        background: rgba(255, 255, 255, 0.9);
+        color: #5d4037;
+      }
+
+      .hero-video-full {
+        width: 100vw;
+        max-width: 100%;
         overflow: hidden;
-        padding: 3rem 1.5rem 4rem;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        align-items: center;
-      }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at 20% 20%, rgba(255, 209, 77, 0.35), transparent 25%),
-          radial-gradient(circle at 80% 10%, rgba(255, 193, 7, 0.18), transparent 22%);
-        pointer-events: none;
-      }
-
-      .hero-content,
-      .hero-media {
         position: relative;
-        z-index: 1;
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .video-container {
+        position: relative;
+        width: 100vw;
+        height: 56.25vw; /* 16:9 aspect ratio */
+        max-height: 80vh;
+        min-height: 300px;
+        overflow: hidden;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .video-container video {
+        width: 100vw;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .video-overlay-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        font-size: clamp(2.5rem, 8vw, 7rem);
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-shadow: 0 4px 32px rgba(0,0,0,0.45);
+        pointer-events: none;
+        user-select: none;
+        font-family: inherit;
+        text-align: center;
+        white-space: normal;      /* Permite saltos de línea */
+        width: auto;              /* Quita el ancho fijo */
+        max-width: 90vw;          /* Máximo 90% del viewport */
+        box-sizing: border-box;
+        line-height: 1.05;
+        padding: 0 1vw;           /* Un poco de espacio lateral */
+      }
+
+      .hero-content-chipotle {
+        text-align: center;
+        margin-top: 2.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero-label {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: #bf360c;
+        margin-bottom: 1rem;
       }
 
       .hero-title {
@@ -103,36 +161,7 @@ const products = [
         display: flex;
         flex-wrap: wrap;
         gap: 1rem;
-      }
-
-      .button {
-        border: none;
-        cursor: pointer;
-        border-radius: 999px;
-        padding: 0.95rem 1.8rem;
-        font-weight: 700;
-      }
-
-      .button-primary {
-        background: linear-gradient(135deg, #ffb300 0%, #ff6f00 100%);
-        color: white;
-      }
-
-      .button-secondary {
-        background: rgba(255, 255, 255, 0.9);
-        color: #5d4037;
-      }
-
-      .hero-video {
-        border-radius: 1.5rem;
-        overflow: hidden;
-        box-shadow: var(--shadow);
-        background: #000;
-      }
-
-      .hero-video video {
-        width: 100%;
-        height: auto;
+        justify-content: center;
       }
 
       .products-section {
@@ -195,36 +224,20 @@ const products = [
         color: #4e342e;
       }
 
-      @media (max-width: 980px) {
-        .hero {
-          grid-template-columns: 1fr;
-          text-align: center;
-          padding-top: 2rem;
-        }
-
-        .hero-content {
-          order: 2;
-        }
-
-        .hero-media {
-          order: 1;
-        }
-
+      @media (max-width: 900px) {
         .products-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
-      @media (max-width: 620px) {
-        .hero {
-          padding: 2rem 1rem 3rem;
+      @media (max-width: 700px) {
+        .video-container {
+          height: 60vw;
+          max-height: 40vh;
         }
-
-        .hero-actions {
-          flex-direction: column;
-          align-items: stretch;
+        .video-overlay-text {
+          font-size: clamp(1.5rem, 10vw, 3rem);
         }
-
         .products-grid {
           grid-template-columns: 1fr;
         }
@@ -233,31 +246,29 @@ const products = [
   </head>
   <body>
     <main class="page">
-      <section class="hero">
-        <div class="hero-content">
-          <p style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #bf360c; margin-bottom: 1rem;">Energía Solar</p>
-          <h1 class="hero-title">Solarboost: potencia de montaña y sol en cada lata.</h1>
-          <div class="hero-copy">
-            <p class="hero-subtitle">
-              Diseñada para quienes buscan subir más alto con sabor vibrante, frescura ácida y una energía radiante.
-              La experiencia Solarboost combina la fuerza del aire de montaña con la calidez del sol.
-            </p>
-            <div class="hero-actions">
-              <button class="button button-primary">Descubre la colección</button>
-              <button class="button button-secondary">Próximamente</button>
-            </div>
-          </div>
+      <section class="hero-video-full">
+        <div class="video-container">
+          <video autoplay loop muted playsinline poster="/images/solarboost-poster.jpg">
+            <source src="/img/video.mp4" type="video/mp4" />
+            Tu navegador no soporta este video.
+          </video>
+          <div class="video-overlay-text">SOLARBOOST</div>
         </div>
-        <div class="hero-media">
-          <div class="hero-video">
-            <video controls poster="/images/solarboost-poster.jpg">
-              <source src="/img/video.mp4" type="video/mp4" />
-              Tu navegador no soporta este video.
-            </video>
+      </section>
+      <section class="hero-content-chipotle">
+        <p class="hero-label">Energía Solar</p>
+        <h1 class="hero-title">Solarboost: potencia de montaña y sol en cada lata.</h1>
+        <div class="hero-copy">
+          <p class="hero-subtitle">
+            Diseñada para quienes buscan subir más alto con sabor vibrante, frescura ácida y una energía radiante.
+            La experiencia Solarboost combina la fuerza del aire de montaña con la calidez del sol.
+          </p>
+          <div class="hero-actions">
+            <button class="button button-primary">Descubre la colección</button>
+            <button class="button button-secondary">Próximamente</button>
           </div>
         </div>
       </section>
-
       <section class="products-section">
         <div class="section-header">
           <h2 class="section-title">5 Sabores de Solarboost</h2>
