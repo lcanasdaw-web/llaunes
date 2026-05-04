@@ -1,0 +1,280 @@
+---
+const products = [
+  { name: "Solarboost Citrus", img: "/img/citrus.png" },
+  { name: "Solarboost Fusion", img: "/img/green.png" },
+  { name: "Solarboost Surge", img: "/img/surge.png" },
+  { name: "Solarboost Shock", img: "/img/berry.png" },
+  { name: "Solarboost Ignition", img: "/img/ignition.png" },
+];
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOLARBOOST - Energía de Montaña y Sol</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fff6e5;
+        --surface: #ffffff;
+        --surface-strong: #fff8e1;
+        --text: #212121;
+        --accent: #ffb300;
+        --accent-dk: #d68400;
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, sans-serif;
+        background: linear-gradient(180deg, #fff8e1 0%, #ffe082 100%);
+        color: var(--text);
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      img,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+
+      .page {
+        width: min(1200px, 100%);
+        margin: 0 auto;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 3rem 1.5rem 4rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 20% 20%, rgba(255, 209, 77, 0.35), transparent 25%),
+          radial-gradient(circle at 80% 10%, rgba(255, 193, 7, 0.18), transparent 22%);
+        pointer-events: none;
+      }
+
+      .hero-content,
+      .hero-media {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: clamp(2.6rem, 5vw, 4.5rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      .hero-subtitle {
+        margin: 1rem 0 1.75rem;
+        font-size: 1.1rem;
+        max-width: 34rem;
+        line-height: 1.8;
+        color: #403d39;
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .button {
+        border: none;
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 0.95rem 1.8rem;
+        font-weight: 700;
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, #ffb300 0%, #ff6f00 100%);
+        color: white;
+      }
+
+      .button-secondary {
+        background: rgba(255, 255, 255, 0.9);
+        color: #5d4037;
+      }
+
+      .hero-video {
+        border-radius: 1.5rem;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: #000;
+      }
+
+      .hero-video video {
+        width: 100%;
+        height: auto;
+      }
+
+      .products-section {
+        padding: 3rem 1.5rem 5rem;
+        background: linear-gradient(180deg, #fff9e7 0%, #fff3d6 100%);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        color: #bf360c;
+      }
+
+      .section-copy {
+        margin: 1rem auto 0;
+        max-width: 640px;
+        color: #5d4037;
+        line-height: 1.75;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.5rem 1.25rem;
+        box-shadow: var(--shadow);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.16);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: auto;
+        max-height: 230px;
+        object-fit: contain;
+        margin-bottom: 1rem;
+      }
+
+      .product-name {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #4e342e;
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          padding-top: 2rem;
+        }
+
+        .hero-content {
+          order: 2;
+        }
+
+        .hero-media {
+          order: 1;
+        }
+
+        .products-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .hero {
+          padding: 2rem 1rem 3rem;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-content">
+          <p style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #bf360c; margin-bottom: 1rem;">Energía Solar</p>
+          <h1 class="hero-title">Solarboost: potencia de montaña y sol en cada lata.</h1>
+          <div class="hero-copy">
+            <p class="hero-subtitle">
+              Diseñada para quienes buscan subir más alto con sabor vibrante, frescura ácida y una energía radiante.
+              La experiencia Solarboost combina la fuerza del aire de montaña con la calidez del sol.
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary">Descubre la colección</button>
+              <button class="button button-secondary">Próximamente</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="hero-video">
+            <video controls poster="/images/solarboost-poster.jpg">
+              <source src="/img/video.mp4" type="video/mp4" />
+              Tu navegador no soporta este video.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section class="products-section">
+        <div class="section-header">
+          <h2 class="section-title">5 Sabores de Solarboost</h2>
+          <p class="section-copy">
+            Cada lata es una invitación a sentir el calor del sol y la frescura de la montaña.
+            Completa tu vitrina con las cinco opciones de energía Solarboost.
+          </p>
+        </div>
+        <div class="products-grid">
+          {products.map((product) => (
+            <article class="product-card">
+              <img src={product.img} alt={product.name} />
+              <p class="product-name">{product.name}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
