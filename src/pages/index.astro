@@ -84,7 +84,7 @@ const products = [
       .video-container {
         position: relative;
         width: 100vw;
-        height: 56.25vw; /* 16:9 aspect ratio */
+        height: 56.25vw; 
         max-height: 80vh;
         min-height: 300px;
         overflow: hidden;
@@ -115,12 +115,12 @@ const products = [
         user-select: none;
         font-family: inherit;
         text-align: center;
-        white-space: normal;      /* Permite saltos de línea */
-        width: auto;              /* Quita el ancho fijo */
-        max-width: 90vw;          /* Máximo 90% del viewport */
+        white-space: normal;      
+        width: auto;              
+        max-width: 90vw;          
         box-sizing: border-box;
         line-height: 1.05;
-        padding: 0 1vw;           /* Un poco de espacio lateral */
+        padding: 0 1vw;           
       }
 
       .hero-content-chipotle {
@@ -224,6 +224,63 @@ const products = [
         color: #4e342e;
       }
 
+      .parallax {
+        position: relative;
+        overflow: hidden;
+        height: 400px;
+        margin: 2rem 0;
+
+        background-image: url('/img/diseno_plano.png');
+        min-height: 80vh;
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .parallax::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 200%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255, 179, 0, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+        transform: translateX(-50%);
+        z-index: 1;
+      }
+
+      .parallax-content {
+        position: relative;
+        padding: 2rem;
+        text-align: center;
+        color: #fff;
+        z-index: 2;
+
+        background: rgba(0,0,0,0.45);
+        padding: 2.5rem 2rem;
+        border-radius: 1.5rem;
+        text-align: center;
+        max-width: 600px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      }
+
+      .parallax-content h1 {
+        font-size: 2.5rem;
+        margin: 0 0 1rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+      }
+
+      .parallax-content p {
+        font-size: 1.2rem;
+        margin: 0;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      }
+
       @media (max-width: 900px) {
         .products-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -240,6 +297,12 @@ const products = [
         }
         .products-grid {
           grid-template-columns: 1fr;
+        }
+        .parallax-content h1 {
+          font-size: 2rem;
+        }
+        .parallax-content p {
+          font-size: 1rem;
         }
       }
     </style>
@@ -284,6 +347,12 @@ const products = [
               <p class="product-name">{product.name}</p>
             </article>
           ))}
+        </div>
+      </section>
+      <section class="parallax">
+        <div class="parallax-content">
+          <h1>Explora l'energia Solarboost</h1>
+          <p>Sent la força de la natura amb cada glop. Energia, frescor i vitalitat.</p>
         </div>
       </section>
     </main>
